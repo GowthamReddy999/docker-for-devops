@@ -1,0 +1,148 @@
+<!-- <!DOCTYPE html>
+<html>
+
+<head>
+    <title>Docker Compose Demo</title>
+</head>
+
+<body>
+
+<h1>Docker Compose Project</h1>
+
+<button onclick="getData()">Call Backend API</button>
+
+<h2 id="result"></h2>
+
+<script>
+
+function getData() {
+
+    fetch("http://localhost:5000/api")
+
+    .then(response => response.json())
+
+    .then(data => {
+
+        document.getElementById("result").innerHTML =
+            data.message + " (" + data.status + ")";
+
+    });
+
+}
+
+</script>
+
+</body>
+
+</html> -->
+
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Docker Compose 3-Tier Project</title>
+
+    <style>
+        body{
+            font-family: Arial, sans-serif;
+            text-align:center;
+            margin-top:60px;
+            background:#f4f4f4;
+        }
+
+        h1{
+            color:#333;
+        }
+
+        button{
+            background:#007bff;
+            color:white;
+            border:none;
+            padding:12px 20px;
+            font-size:18px;
+            border-radius:6px;
+            cursor:pointer;
+        }
+
+        button:hover{
+            background:#0056b3;
+        }
+
+        #users{
+            margin-top:30px;
+            list-style:none;
+            padding:0;
+        }
+
+        #users li{
+            background:white;
+            width:300px;
+            margin:10px auto;
+            padding:12px;
+            border-radius:6px;
+            box-shadow:0 2px 5px rgba(0,0,0,0.2);
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <h1>Docker Compose 3-Tier Application</h1>
+
+    <button onclick="loadUsers()">Load Users</button>
+
+    <ul id="users"></ul>
+
+<script>
+
+async function loadUsers(){
+
+    try{
+
+        const response = await fetch("http://localhost:5000/users");
+
+        if(!response.ok){
+
+            throw new Error("API Error : " + response.status);
+
+        }
+
+        const users = await response.json();
+
+        let output="";
+
+        users.forEach(user=>{
+
+            output += `
+            <li>
+                <strong>ID:</strong> ${user.id}
+                <br>
+                <strong>Name:</strong> ${user.name}
+            </li>
+            `;
+
+        });
+
+        document.getElementById("users").innerHTML = output;
+
+    }
+
+    catch(error){
+
+        console.error(error);
+
+        alert("Unable to connect to Backend API");
+
+    }
+
+}
+
+</script>
+
+</body>
+
+</html>
