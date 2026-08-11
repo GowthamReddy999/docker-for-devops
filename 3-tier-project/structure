@@ -1,0 +1,27 @@
+docker-compose.yml
+
+│
+├── services
+│      │
+│      ├── frontend
+│      │      ├── build / image
+│      │      ├── container_name
+│      │      ├── ports
+│      │      ├── volumes
+│      │      ├── environment
+│      │      ├── depends_on
+│      │      ├── networks
+│      │      ├── restart
+│      │      └── command
+│      │
+│      ├── backend
+│      │
+│      └── mysql
+│
+├── volumes
+│      ├── mysql-data
+│      └── backend-data
+│
+└── networks
+       ├── frontend-net
+       └── backend-net
